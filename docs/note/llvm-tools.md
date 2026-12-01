@@ -1,5 +1,11 @@
 # Tools
 
+## clang-format
+
+`clang-format <file>`: 输出格式化后的内容, 不修改文件.
+
+- `-i`: 原地修改文件.
+
 ## clang-offload-bundler
 
 参与异构计算, 将针对不同目标编译出的对象合并到一个文件中.
