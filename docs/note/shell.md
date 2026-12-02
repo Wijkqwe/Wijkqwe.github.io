@@ -40,6 +40,10 @@ bg %1
 
 > [fg](#fg) | [jobs](#jobs)
 
+### `chgrp`
+
+`chgrp [opt] <group> <file/dir>`
+
 ### `column`
 - `-t`: 
 
@@ -194,6 +198,16 @@ readlink [option] <file>
 man realpath
 realpath [option] <file>
 ```
+
+### `setfacl`
+
+需安装包 `acl`.
+
+`setfacl [opt] [ACL rule] <file/dir>`
+
+- `[ACL rule]`: `[type][:name][:right]`
+    - `[type]`: u / g
+    - `[:right]`: rwx
 
 ### `sh`
 

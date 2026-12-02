@@ -3,6 +3,7 @@
 ## A
 
 - **aarch64**: ARM 架构.
+- **ACL**: Access Control List 访问控制列表. 规定主体对客体可执行哪些操作的权限列表.
 - **AGI**: Artificial General Intelligence 通用人工智能.
 - **AGU**: 地址生成单元. 处理器内部专门负责计算和生成内存访问地址的硬件单元.
   可与 ALU 并行.
@@ -66,6 +67,7 @@
 - **DCU**: Deep Compute Unit 深度计算单元. 特指海光信息(Hygon)研发的 GPGPU 架构 AI 加速卡.
 - **DDR**: Double Data Rate SDRAM. 内存.
     - **GDDR**: 显存. DRAM.
+- **DeepGEMM**: DeepSeek 开源的高性能 FP8 矩阵乘法(GEMM)库. 支持细粒度缩放, 针对 Hopper GPU 优化.
 - **DFA**: 确定性有限自动机.
 - **Die**: 裸片/晶粒. 在芯片设计中, 是指从一整片 Wafer 上切割下来的、包含完整集成电路的小块硅片. 它是芯片制造过程中的核心单元, 也是封装前的最小功能实体.
 - **differential harness**: 差分校验工装. 有助于解决 Vibe Coding 痛点: 凭感觉验收、隐姓逻辑漂移.
@@ -141,6 +143,7 @@
     - 指令级并行.
     - Integer Linear Programming 整数线性规划.在线性约束条件下, 求整数决策变量的最优解
       (最大化或最小化某个目标).
+- **I-Mem**: Instruction Memory 指令存储器. 存放待执行指令的存储单元, 常与 D-Mem(数据存储器)相对.
 - **infra**: Infrastructure 基础设施.
 - **Intrinsics**: 内联函数/内置函数.
     - 在编译器 (如LLVM, GCC) 的语境下, 指的是编译器提供的一组看起来像函数, 
@@ -180,8 +183,12 @@
 
 - **MaaS**: Model as a Service 模型即服务.
 - **MAC tree**: Multiply-Accumulate Tree 乘加树.
+- **Magic Number**: 魔数. 文件或数据格式头部用于标识类型的固定值, 如 ELF 文件开头的 0x7F 'ELF'.
+- **Magic Sniffing**: 魔数嗅探. 通过读取数据开头的魔数来识别文件类型, 如 file 命令与 libmagic.
 - **MCU**: Microcontroller Unit 微控制器单元, 通称单片机.
+- **Memory Bound**: 访存受限. 程序性能受限于内存带宽而非计算算力, 对应 Roofline 模型的带宽瓶颈区域.
 - **Mesh**: NoC 的一种拓扑结构. 结构规整, 易于实现.
+- **MIME**: Multipurpose Internet Mail Extensions 多用途互联网邮件扩展. 用于标识数据类型的标准, 如 text/html、image/png.
 - **ML**: Machine Learning 机器学习.
 - **MLA**: Multi-Head Latent Attention 多头潜在注意力. DeepSeek 系列模型中提出的一种高效注意力机制.
 - **MLLM**: Multimodal Large Language Model 多模态大语言模型.
@@ -321,6 +328,7 @@
 - **TLE**: Triton Language Extensions. FlagTree 中引入的分层语言扩展体系.
 - **TLI**: TargetLowering in LLVM llvm/include/llvm/CodeGen/TargetLowering.h.
 - **TLP**: Thread-Level Parallelism 线程级并行.
+- **TLS**: Thread Local Storage 线程局部存储. 每个线程独立拥有、互不共享的变量存储, 常用于避免数据竞争.
 - **TMA**: Tensor Memory Accelerator 张量内存加速器. NVIDIA 从 Hopper 架构开始引入的一个专用硬件引擎.
 - **ToB**: To Business.
 - **ToC**: To Consumer.
