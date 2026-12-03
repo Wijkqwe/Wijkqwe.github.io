@@ -95,6 +95,7 @@ nav:
       - note/tools.md
       - 7zip: note/7zip.md
       - apt: note/apt.md
+      - Chrome: note/chrome.md
       - Clangd: note/clangd.md
       - Gdb: note/gdb.md
       - Git: note/git.md
@@ -110,6 +111,7 @@ nav:
         - Word: note/word.md
       - Opencode: note/opencode.md
       - Pacman: note/pacman.md
+      - QEMU: note/qemu.md
       - SSH: note/ssh.md
       - Tmux: note/tmux.md
       - Vim: note/vim.md
