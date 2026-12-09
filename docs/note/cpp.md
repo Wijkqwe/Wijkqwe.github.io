@@ -1,5 +1,27 @@
 # CPP
 
+### 类型
+
+- [C23 草案 N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)
+- [C++ 草案 basic.fundamental](https://eel.is/c++draft/basic.fundamental)
+
+| 类型 | 常见字节数 | 说明 |
+|--|--|--|
+| `char` / `signed char` / `unsigned char` | 1 | 恒为 1 |
+| `short` | 2 | |
+| `int` | 4 | |
+| `long` | 4 / 8 | Windows 恒为 4; Linux/macOS 64 位为 8 |
+| `long long` | 8 | |
+| `bool` / `_Bool` | 1 | |
+| `wchar_t` | 2 / 4 | Windows 2; Linux/macOS 4 |
+| `char16_t` / `char32_t` | 2 / 4 | 标准固定宽度 |
+| `float` / `double` | 4 / 8 | IEEE-754 binary32 / binary64 |
+| `long double` | 8 / 16 | MSVC 为 8; x86 Linux 为 16 (80 位扩展); ARM64 为 16 |
+| `size_t` / `ptrdiff_t` / 指针 | 4 / 8 | 随地址宽度 |
+| `enum` | 4 | 通常为 `int`, 可显式指定底层类型 |
+
+
+
 ### 函数
 
 #### 绝对值

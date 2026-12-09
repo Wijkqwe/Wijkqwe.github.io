@@ -16,8 +16,8 @@ CUDA C++ 中对“在 GPU 上并行执行的函数”的专有称呼.
   ```cpp
   kernel<<<gridDim, blockDim>>>(args...);
   ```
-    - grid: 网格维度, 类型 `dim3` 或 `int`.
-    - block: 线程块维度, 类型 `dim3` 或 `int`.
+    - grid: grid 内 block 数量, 类型 `dim3` 或 `int`.
+    - block: 每个 block 内 thread 数量, 类型 `dim3` 或 `int`.
     - sharedMem: 可选.
     - stream: 可选.
 1. Runtime API
@@ -27,6 +27,15 @@ CUDA C++ 中对“在 GPU 上并行执行的函数”的专有称呼.
 
 ### dim3
 
+### uint3
+
+```c
+struct {
+  unsigned int x;
+  unsigned int y;
+  unsigned int z;
+};
+```
 ## 操作
 
 ### 填充元素

@@ -106,7 +106,7 @@
 
 - **GDSII**: Graphic Design System II 图形设计系统二代是芯片设计领域最关键、
   应用最广泛的数据库文件格式.
-- **GEMM**: General Matrix Multiply 通用矩阵乘法. D = \alpha (A * B) + \beta C.
+- **GEMM**: General Matrix Multiply 通用矩阵乘法. \(D = \alpha (A * B) + \beta C\).
     - **tile**: 将矩阵切分成多个尺寸较小的子矩阵(块), 然后以这些小块为单位进行数据搬运和计算,
       每个小块为一个 tile.
     - **B M N K**: 
@@ -119,6 +119,7 @@
     - **Split-K**: 将 K 维计算拆分, 多个计算单元分别计算部分和, 再将这些部分和累加.
       当 M N 较小, K 较大时, 可有效利用算力.
     - **WS**: WorkSpace. 用于暂存中间结果或辅助数据.
+    - A = 激活, B = 权重, D = 输出激活, C = 残差.
 - **GPR**: General Purpose Register 通用寄存器.
 - **GraphQL**: 一种用于 API 的查询语言, 同时也是一套服务器端的运行时环境.
 - **GSoC**: Google Summer of Code. 由 Google 主办的一项全球性线上开源编程项目.
@@ -364,6 +365,7 @@
 - **Warm up**: 性能分析中，正式开始测量性能数据前, 先执行一段的过程, 目的是消除初始化开销带来的噪声.
 - **WASM**: WebAssembly 是一种可移植、体积小、加载快且安全的二进制指令格式.
 - **wb**: Write Back.
+- **Wrapper**: 一层封装.
 
 ## X
 

@@ -255,6 +255,13 @@ create an empty file or change timestamps of file
 
 - `-a`: 取消全部 `alias`.
 
+### `unzip`
+
+`unzip <zip>`: 解压到当前目录.
+
+- `-d <dir>`: 解压到指定目录, 不存在则自动创建.
+- `-l`: 列出内容不解压.
+
 ### `useradd`
 
 添加用户.
