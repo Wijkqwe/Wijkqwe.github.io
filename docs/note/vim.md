@@ -114,7 +114,13 @@
 - <kbd>/</kbd>
     `/<string>`.
     - <kbd>n</kbd> to next
-    - <kbd>N</kbd> to
+    - <kbd>N</kbd> to previous
+- <kbd>?</kbd>
+    `?<string>`.
+    - <kbd>n</kbd> to next (backward)
+    - <kbd>N</kbd> to opposite direction
+- <kbd>*</kbd> search forward for the word under cursor
+- <kbd>#</kbd> search backward for the word under cursor
 
 ---
 
