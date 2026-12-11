@@ -435,6 +435,31 @@ qwe_t(qwe, asd) //: class qweasd {}
 qwe_func(asd) //: class qweasd {}
 ```
 
+#### 通过编译参数定义宏
+
+编译器在预处理前把命令行中的宏定义加入符号表, 等价于在源文件开头写 `#define`.
+
+- GCC/Clang: `-D<name>[=<value>]`
+    - `-D<name>`: 无值时展开为 `1`, 常用作功能开关.
+        ```sh
+        g++ -DDEBUG main.cpp
+        ```
+        等价于 `#define DEBUG 1`, `#ifdef DEBUG` 与 `#if DEBUG` 均可判断.
+    - `-D<name>=<value>`: 定义带值的宏.
+        ```sh
+        g++ -DVERSION=102 main.cpp
+        ```
+    - `-U<name>`: 取消宏定义, 与 `-D` 按命令行出现的顺序依次生效.
+- MSVC: `/D<name>[=<value>]`, `/U<name>`.
+
+注意:
+
+- 字符串值需用 shell 单引号包住整个参数, 让引号保留到预处理阶段:
+  `-D'NAME="qwe"'` 等价于 `#define NAME "qwe"`.
+- 含空格、`>` 等符号的值同样要加引号, 否则被 shell 当作分词或重定向.
+  函数式宏也可以这样注入: `-D'MAX(a,b)=((a)>(b)?(a):(b))'`.
+- 避免与源码内的 `#define` 重名, 否则触发重定义警告.
+
 ### 类型转换
 
 #### reinterpret_cast
@@ -467,6 +492,34 @@ qwe x = qwe::q;
 ```cpp
 int i = static_cast<int>(qwe::q);
 ```
+
+### 联合体
+
+keyword `union`.
+
+```cpp
+union qwe {
+    int i;
+    float f;
+    char c[4];
+};
+```
+
+- 所有成员共用同一块内存, 大小取最大成员的字节数, 并按最大对齐补齐.
+- 同一时刻只有最后写入的成员是活跃成员; 读非活跃成员在标准中是未定义行为,
+  常见实现按位重新解释, 可移植性差.
+- 可带构造函数、成员函数和静态成员, 但不能有虚函数、引用成员和基类.
+- 匿名联合体 `union { ... };`: 成员直接注入外围作用域.
+- 非平凡成员需手动构造/析构 (C++11 起允许非受限联合体).
+    ```cpp
+    union qwe {
+        std::string s;   //: 非平凡成员
+        int i;
+        qwe() : i(0) {}  //: 构造时需指明活跃成员
+        ~qwe() {}        //: s 不会被自动析构
+    };
+    ```
+- C++17 起 `std::variant` 是类型安全的替代.
 
 ### 模板
 
