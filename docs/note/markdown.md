@@ -50,3 +50,8 @@ others, are written in Markdown, and you can see the raw Markdown
 1. 123
    > qwe
 ```
+
+### 表格
+
+原生表格不支持合并单元格.
+

@@ -167,6 +167,7 @@ repeat the previous editing command that was made
 - <kbd>z</kbd><kbd>R</kbd>: unfold all.
 - <kbd>z</kbd><kbd>M</kbd>: fold all.
 
+- marker: `set foldmethod=marker`, 用 `{{{` 与 `}}}` 标记折叠区域, 可在 `{{{` 后加数字(如 `" {{{1`), 数字表示折叠层级, 使用数字后中间折叠无需手动闭合.
 ---
 
 ### modifier

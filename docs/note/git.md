@@ -306,6 +306,7 @@ git clone <url> [folder name]
 
 - `git stash`: 将工作区修改打包为一个提交压入栈.
 - `git stash pop`: 出栈.
+- `git stash drop`: 冲突时 pop 不会自动删除 stash, 需手动清理.
 
 ### tag
 
