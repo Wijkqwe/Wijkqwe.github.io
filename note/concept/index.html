@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../css/toc-fold.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3397,7 +3397,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月11日 10:14:10 UTC">2026年12月11日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月21日 10:59:24 UTC">2026年12月21日</span>
   </span>
 
     
@@ -3520,7 +3520,7 @@
 <ul>
 <li><strong>GDSII</strong>: Graphic Design System II 图形设计系统二代是芯片设计领域最关键、
   应用最广泛的数据库文件格式.</li>
-<li><strong>GEMM</strong>: General Matrix Multiply 通用矩阵乘法. (D = \alpha (A * B) + \beta C).<ul>
+<li><strong>GEMM</strong>: General Matrix Multiply 通用矩阵乘法. <span class="arithmatex">\(D = \alpha (A * B) + \beta C\)</span>.<ul>
 <li><strong>tile</strong>: 将矩阵切分成多个尺寸较小的子矩阵(块), 然后以这些小块为单位进行数据搬运和计算,
   每个小块为一个 tile.</li>
 <li><strong>B M N K</strong>: <ul>
@@ -3536,6 +3536,21 @@
   当 M N 较小, K 较大时, 可有效利用算力.</li>
 <li><strong>WS</strong>: WorkSpace. 用于暂存中间结果或辅助数据.</li>
 <li>A = 激活, B = 权重, D = 输出激活, C = 残差.</li>
+<li><strong>尾块</strong>: 将矩阵按固定块切分后, 最后不够标准块大小的剩余小块.</li>
+<li><strong>Skinny-M</strong>: M 维度很小.</li>
+</ul>
+</li>
+<li><strong>GLU</strong>: Gated Linear Unit 门控线性单元.<ul>
+<li><strong>SwiGLU</strong>: Swish GLU. 主流 LLM FFN 的标准形式.
+  <span class="arithmatex">\(\text{MLP}(x) = W_{\text{down}}\big(\sigma_\text{act}(x W_{\text{gate}}) \odot (x W_{\text{up}})\big)\)</span><ul>
+<li><span class="arithmatex">\(x W_{\text{gate}}\)</span>: 门控投影. W_gate: [d_model, d_ff], 得到 [..., d_ff].</li>
+<li><span class="arithmatex">\(\sigma_\text{act}(x W_{\text{gate}})\)</span>: 对门控支路逐元素加激活. 常见 σ_act = SiLU(即 x·sigmoid(x), 也叫 Swish); 得到"闸门"值, 控制每个中间特征通过多少.</li>
+<li><span class="arithmatex">\(x W_{\text{up}}\)</span>: 升维投影. W_up: [d_model, d_ff], 得到候选特征 [..., d_ff], 这一支不加激活.</li>
+</ul>
+</li>
+<li><strong>gate/gate_proj</strong>: 输入做线性投影, 再过非线性(SiLU / Swish / GeLU), 起到 "门控" 作用, 控制哪些中间特征被放行、放大或抑制.</li>
+<li><strong>up/up_proj</strong>: 把隐藏维度映射到更大的中间维度(扩展特征空间), 生成待调制的特征向量.</li>
+<li><strong>down/down_proj</strong>: 把相乘之后的中间高维结果, 压缩回原来的隐藏维度, 送回残差流继续计算.</li>
 </ul>
 </li>
 <li><strong>GPR</strong>: General Purpose Register 通用寄存器.</li>
@@ -3556,7 +3571,10 @@
 <h2 id="i">I<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>IaaS</strong>: Infrastructure as a Service 基础设施即服务.</li>
-<li><strong>IC</strong>: Integrated Circuit 集成电路.</li>
+<li><strong>IC</strong>: Integrated Circuit 集成电路.<ul>
+<li><strong>IC 验证</strong>: Integrated Circuit Verification 通过仿真、形式验证、FPGA 原型等手段, 确认芯片设计符合规格的过程.</li>
+</ul>
+</li>
 <li><strong>ICU</strong>: Instruction Control Unit 指令控制单元.</li>
 <li><strong>ILP</strong>:<ul>
 <li>指令级并行.</li>
@@ -3650,6 +3668,9 @@
 <li><strong>OoO</strong>: Out of Order Execution 乱序执行.</li>
 <li><strong>OpenMPI</strong>: Open Message Passing Interface.
   开源的高性能消息传递库, 也是 MPI 标准在生产环境中最主流的实现之一.</li>
+<li><strong>Optuna</strong>: 开源的超参数优化(Hyperparameter Optimization)框架.
+  以 define-by-run 方式动态定义搜索空间, 内置 TPE、CMA-ES 等采样器以及剪枝(Pruning)机制,
+  常用于自动化模型调参.</li>
 <li><strong>OSDT</strong>: Open Source Development Tools 开源开发工具.</li>
 <li><strong>outline</strong>: 将程序中的一段代码(通常是一个独立的代码区域)提取出来,
   封装成一个单独的函数.</li>
@@ -3730,6 +3751,7 @@
   从而允许指令在满足条件时提前执行, 而不是死板地按程序顺序执行.</li>
 <li><strong>SDF</strong>: Synchronous Data Flow 同步数据流.</li>
 <li><strong>SDK</strong>: Software Development Kit 软件开发工具包.</li>
+<li><strong>SGD</strong>: Stochastic Gradient Descent 随机梯度下降. 用随机/小批量样本估计梯度并迭代更新模型参数的优化算法.</li>
 <li><strong>shape</strong>: 描述张量/数组每一维有多少元素.</li>
 <li><strong>SLP</strong>: Superword Level Parallelism 超字级并行.</li>
 <li><strong>SNR</strong>: Script Number Register 脚本编号寄存器.</li>
@@ -3785,6 +3807,8 @@
 <li><strong>Variable mutation</strong>: 变量突变. 指的是程序中的变量在初次赋值后,
   其值可以被再次修改的特性.</li>
 <li><strong>VESA</strong>: Video Electronics Standards Association 视频电子标准协会.</li>
+<li><strong>VIS</strong>: Virtual Instruction Set 虚拟指令集. 面向虚拟机、字节码运行时或编译器中间表示定义的抽象指令集.
+  它不直接绑定具体硬件, 由解释器、JIT 或后端翻译为目标物理 ISA 后执行.</li>
 <li><strong>VLA</strong>: Vision-Language-Action 视觉-语言-动作. 它是当前具身智能和机器人学习领域的模型架构之一.</li>
 <li><strong>VLM</strong>: Vision-Language Model 视觉-语言模型.</li>
 </ul>
@@ -3844,7 +3868,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月11日 10:14:10 UTC">2026年12月11日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月21日 10:59:24 UTC">2026年12月21日</span>
   </span>
 
     
@@ -3909,6 +3933,10 @@
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
