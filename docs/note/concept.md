@@ -106,7 +106,7 @@
 
 - **GDSII**: Graphic Design System II 图形设计系统二代是芯片设计领域最关键、
   应用最广泛的数据库文件格式.
-- **GEMM**: General Matrix Multiply 通用矩阵乘法. \(D = \alpha (A * B) + \beta C\).
+- **GEMM**: General Matrix Multiply 通用矩阵乘法. $D = \alpha (A * B) + \beta C$.
     - **tile**: 将矩阵切分成多个尺寸较小的子矩阵(块), 然后以这些小块为单位进行数据搬运和计算,
       每个小块为一个 tile.
     - **B M N K**: 
@@ -120,6 +120,17 @@
       当 M N 较小, K 较大时, 可有效利用算力.
     - **WS**: WorkSpace. 用于暂存中间结果或辅助数据.
     - A = 激活, B = 权重, D = 输出激活, C = 残差.
+    - **尾块**: 将矩阵按固定块切分后, 最后不够标准块大小的剩余小块.
+    - **Skinny-M**: M 维度很小.
+- **GLU**: Gated Linear Unit 门控线性单元.
+    - **SwiGLU**: Swish GLU. 主流 LLM FFN 的标准形式.
+      $\text{MLP}(x) = W_{\text{down}}\big(\sigma_\text{act}(x W_{\text{gate}}) \odot (x W_{\text{up}})\big)$
+        - $x W_{\text{gate}}$: 门控投影. W_gate: [d_model, d_ff], 得到 [..., d_ff].
+        - $\sigma_\text{act}(x W_{\text{gate}})$: 对门控支路逐元素加激活. 常见 σ_act = SiLU(即 x·sigmoid(x), 也叫 Swish); 得到"闸门"值, 控制每个中间特征通过多少.
+        - $x W_{\text{up}}$: 升维投影. W_up: [d_model, d_ff], 得到候选特征 [..., d_ff], 这一支不加激活.
+    - **gate/gate_proj**: 输入做线性投影, 再过非线性(SiLU / Swish / GeLU), 起到 "门控" 作用, 控制哪些中间特征被放行、放大或抑制.
+    - **up/up_proj**: 把隐藏维度映射到更大的中间维度(扩展特征空间), 生成待调制的特征向量.
+    - **down/down_proj**: 把相乘之后的中间高维结果, 压缩回原来的隐藏维度, 送回残差流继续计算.
 - **GPR**: General Purpose Register 通用寄存器.
 - **GraphQL**: 一种用于 API 的查询语言, 同时也是一套服务器端的运行时环境.
 - **GSoC**: Google Summer of Code. 由 Google 主办的一项全球性线上开源编程项目.
@@ -139,6 +150,7 @@
 
 - **IaaS**: Infrastructure as a Service 基础设施即服务.
 - **IC**: Integrated Circuit 集成电路.
+    - **IC 验证**: Integrated Circuit Verification 通过仿真、形式验证、FPGA 原型等手段, 确认芯片设计符合规格的过程.
 - **ICU**: Instruction Control Unit 指令控制单元.
 - **ILP**:
     - 指令级并行.
@@ -224,6 +236,9 @@
 - **OoO**: Out of Order Execution 乱序执行.
 - **OpenMPI**: Open Message Passing Interface.
   开源的高性能消息传递库, 也是 MPI 标准在生产环境中最主流的实现之一.
+- **Optuna**: 开源的超参数优化(Hyperparameter Optimization)框架.
+  以 define-by-run 方式动态定义搜索空间, 内置 TPE、CMA-ES 等采样器以及剪枝(Pruning)机制,
+  常用于自动化模型调参.
 - **OSDT**: Open Source Development Tools 开源开发工具.
 - **outline**: 将程序中的一段代码(通常是一个独立的代码区域)提取出来,
   封装成一个单独的函数.
@@ -300,6 +315,7 @@
   从而允许指令在满足条件时提前执行, 而不是死板地按程序顺序执行.
 - **SDF**: Synchronous Data Flow 同步数据流.
 - **SDK**: Software Development Kit 软件开发工具包.
+- **SGD**: Stochastic Gradient Descent 随机梯度下降. 用随机/小批量样本估计梯度并迭代更新模型参数的优化算法.
 - **shape**: 描述张量/数组每一维有多少元素.
 - **SLP**: Superword Level Parallelism 超字级并行.
 - **SNR**: Script Number Register 脚本编号寄存器.
@@ -355,6 +371,8 @@
 - **Variable mutation**: 变量突变. 指的是程序中的变量在初次赋值后,
   其值可以被再次修改的特性.
 - **VESA**: Video Electronics Standards Association 视频电子标准协会.
+- **VIS**: Virtual Instruction Set 虚拟指令集. 面向虚拟机、字节码运行时或编译器中间表示定义的抽象指令集.
+  它不直接绑定具体硬件, 由解释器、JIT 或后端翻译为目标物理 ISA 后执行.
 - **VLA**: Vision-Language-Action 视觉-语言-动作. 它是当前具身智能和机器人学习领域的模型架构之一.
 - **VLM**: Vision-Language Model 视觉-语言模型.
 

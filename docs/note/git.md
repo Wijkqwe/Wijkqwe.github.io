@@ -120,6 +120,11 @@ references = map<string string>
 
 - `git submodule status`:
 
+#### stash
+
+- `git stash list`: 列出所有 stash.
+- `git stash show [stash@{n}]`: 查看 stash 内容, 默认 0.
+
 ### 改
 
 #### 提交
@@ -164,6 +169,11 @@ references = map<string string>
 - `git rm --cached <file>`: 从 git 跟踪里删掉文件, 本地文件不变.
     - `-r <dir>`: 递归删除目录.
       > 可以直接 `git rm -r --cached .` 清空当前仓库索引.
+
+#### stash
+
+- `git stash clear`: 清空 stash.
+- `git stash drop [stash@{0}]`: 删除指定 stash, 默认 0.
 
 ### 增
 

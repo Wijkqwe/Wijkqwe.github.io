@@ -45,8 +45,14 @@ extra_css:
   - css/custom.css
   - css/toc-fold.css
 
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
 markdown_extensions:
   - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true # 仅包裹 arithmatex 容器，由 MathJax 渲染
   - toc:
       permalink: true
 
