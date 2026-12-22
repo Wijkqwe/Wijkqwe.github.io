@@ -165,6 +165,10 @@
     - Instructions Per Cycle 每周期指令数.
     - Inter-Process Communication 进程间通信.
 - **ISA**: Instruction Set Architecture 指令集架构.
+- **ISEE**:
+    - Instruction-tuned, SOP-Enhanced Quality Evaluator 指令微调、SOP 增强的质量评估器.
+      Amazon 提出的商品内容质量评估框架.
+    - Interactive Semantic Enrichment 交互式语义增强. 面向 LLM 数据 Agent 的字段语义增强系统.
 - **ISel**: Instruction Selection 指令选择.是编译器将平台无关的中间表示(IR)
   转换为目标机器(如x86、ARM、GPU)特有的指令过程中的第一个关键步骤.
 - **Itinerary**: 时空路径。指的是一条预先规划好的、
@@ -301,6 +305,17 @@
 - **RTOS**: Real-time operating system 实时操作系统.
 - **RT-Thread**: 一个开源 RTOS.
 - **RTTI**: Run-Time Type Information 运行时类型信息.
+- **RV32IM**: RISC-V 32 位 基础整数 + 整数乘除 指令集.
+    - **I**: 基础整数指令集(必选).
+    - **M**: 整数乘除扩展.
+    - **A**: 原子操作扩展.
+    - **F**: 单精度浮点扩展.
+    - **D**: 双精度浮点扩展.
+    - **C**: 压缩指令扩展.
+    - **V**: 向量扩展.
+    - **G**: 通用扩展, 等价于 IMAFD(并隐含 Zicsr、Zifencei).
+    - **Zxxx**: 标准化扩展命名空间, 如 Zicsr、Zifencei.
+    - **Sxxx / Xxxx**: 监督模式扩展 / 非标准自定义扩展.
 
 ## S
 

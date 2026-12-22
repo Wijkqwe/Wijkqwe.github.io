@@ -20,6 +20,8 @@
 ## uninstall
 
 - `apt remove <pkg>`:
+- `dpkg -r <package>`: 卸载 保留配置.
+- `dpkg -P <package>`: 卸载 移除配置.
 
 ## unzip
 
