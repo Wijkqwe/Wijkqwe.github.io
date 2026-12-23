@@ -92,6 +92,8 @@
 
 ## F
 
+- **F8_E4**: FP8 的标准变体.
+    - **E4M3**: 1 符号 + 4 指数 + 3 尾数, 精度更高, 适合权重、激活.
 - **False Positive**: 将正常误报为异常.
 - **FFN**: Feed Forward Network 前馈网络.
 - **FFT**: Fast Fourier Transform 快速傅里叶变换.
@@ -282,6 +284,7 @@
 
 - **RA**: Register Allocation 寄存器分配.
 - **RDC**: Relocatable Device Code 可重定位设备代码.
+- **ResLo**: Result Low. 结果低位部分.
 - **RIG**: Register Interference Graph 寄存器干涉图. 是编译器在寄存器分配
   (Register Allocation) 阶段使用的一种核心数据结构. RIG 是一个无向图,
   用于描述程序中哪些变量(或临时值)的"生命周期"存在重叠, 从而不能共享同一个物理寄存器.

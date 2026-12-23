@@ -150,6 +150,20 @@ tmux kill-server
 
 - <kbd>mod</kbd> <kbd>z</kbd>: zoom current pane
 
+### capture
+
+捕获 pane 当前可见内容或滚动缓冲.
+
+`tmux capture-pane`: 捕获当前 pane 的可见内容到 tmux buffer.
+
+- `-p`: 输出到 stdout.
+- `-t session:window.pane`: 指定 pane.
+- `-S`: 起始行.
+    - `-S -`: 从头开始.
+- `-E`: 结束行.
+- `-J`：合并因终端宽度而折行的内容
+- `-e`：保留 ANSI 颜色和转义序列
+
 ---
 
 ## plugin

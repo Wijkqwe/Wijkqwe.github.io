@@ -256,6 +256,17 @@ takes its input and writes it to a file, but also to standard out.
 ### `touch`
 create an empty file or change timestamps of file
 
+### `umask`
+
+设置新建文件/目录的默认权限掩码. 实际权限 = 默认权限 & ~umask.
+
+- 文件默认权限 `666`, 目录默认权限 `777`.
+- `umask`: 查看当前掩码.
+- `umask <mask>`: 设置掩码.
+    - `022`: 文件 `644`, 目录 `755`.
+    - `002`: 文件 `664`, 目录 `775`.
+- `-S`: 以符号形式显示/设置, 如 `umask -S` 输出 `u=rwx,g=rx,o=rx`.
+
 ### `unalias`
 
 - `-a`: 取消全部 `alias`.

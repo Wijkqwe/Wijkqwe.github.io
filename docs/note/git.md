@@ -95,6 +95,7 @@ references = map<string string>
 	- `--staged`: 查看所有已暂存(未`commit`)文件的修改
 	- `--stat`: 查看统计情况
 	- `[file]`: 查看特定文件的修改
+    - `<commitA> <commitB> -- <file>`: 比较两次提交中某个文件.
 
 #### 分支
 
