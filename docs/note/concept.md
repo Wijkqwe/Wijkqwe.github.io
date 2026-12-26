@@ -88,6 +88,9 @@
 
 - **ELF**: Executable and Linkable Format 可执行与可连接格式.
   类 Unix 系统下标准二进制文件格式.
+    - **.text**: 代码段. 程序内存布局中存放可执行机器指令的区域.
+      加载后由加载器映射到进程地址空间, 通常具有只读、可执行权限(如 `r-x`),
+      CPU 从该区域取指执行. 它与存放数据的 `.data`、`.bss` 以及堆、栈等区域相区分.
 - **EOS**: End of Sequence 序列结束符.
 
 ## F
@@ -183,6 +186,13 @@
 ## K
 
 - **KPN**: Kahn Process Networks. 分布式计算模型, 其中一组确定性顺序进程通过无限制的先进先出通道进行通信, 所得到的过程网络表现出确定性行为.
+- **KV 压缩**: KV Cache Compression. 在 LLM 自回归解码中,
+  通过量化(如 INT8/FP8)、低秩分解、令牌淘汰或合并、跨层/跨头共享等手段,
+  减小 Key-Value Cache 的显存占用与访存带宽, 降低长上下文推理开销.
+  典型代表包括 H2O、SnapKV 等令牌选择方法, 以及 MLA、GQA 等结构层面的压缩.
+    - **加权压缩**: Weighted Compression. 在 KV Cache 压缩中, 依据注意力分数等重要性权重对 KV 状态进行加权保留、合并或丢弃,
+      使高权重 token 保留更多信息、低权重 token 被压缩, 从而在相同压缩率下减少信息损失.
+      典型如 WeightedKV: 丢弃低权重 token 的 Key, 并按历史平均注意力分数将相邻 Value 做凸组合合并.
 
 ## L
 
@@ -336,8 +346,11 @@
 - **SGD**: Stochastic Gradient Descent 随机梯度下降. 用随机/小批量样本估计梯度并迭代更新模型参数的优化算法.
 - **shape**: 描述张量/数组每一维有多少元素.
 - **SLP**: Superword Level Parallelism 超字级并行.
+- **SM**: Streaming Multiprocessor 流式多处理器.
 - **SNR**: Script Number Register 脚本编号寄存器.
 - **SoC**: System on a Chip 片上系统.
+- **softmax**: $\text{softmax}(s_i)=\frac{\exp(s_i)}{\sum_j \exp(s_j)}$.
+  在 Transformer 自注意力中有用到.
 - **SPEC**: 规范驱动开发.
 - **SPIR-V**: 是一个开放标准的、跨平台的二进制中间语言,
   专门用于表示并行计算和图形学任务, 比如着色器(Shader)和计算内核(Compute Kernel).
@@ -423,5 +436,6 @@
 - **求解器**: 用于解决复杂数学问题的算法、软件、库.
 - **算子**: 执行特定运算或操作的基础功能单元.
     - 到算子颗粒度: 将模型分解为基本计算单元.
+- **自动调优**: 由程序在参数空间中搜索、测试，找到一组最好的配置，使指标最优.
 - **自回归解码**: Autoregressive Decode. 逐个时间步生成 token, 每步以已生成内容为条件预测下一个 token 的解码方式.
 - **最小二乘拟合**: 通过最小化残差平方和来求解模型参数的拟合方法.

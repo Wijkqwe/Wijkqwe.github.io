@@ -45,6 +45,16 @@ bg %1
 
 > [fg](#fg) | [jobs](#jobs)
 
+### `c++filt`
+
+将 C++ 修饰名(mangled name)还原为可读的函数签名, 属于 binutils.
+
+```sh
+c++filt _Z3fooi
+#: foo(int)
+
+nm a.out | c++filt
+```
 ### `chgrp`
 
 `chgrp [opt] <group> <file/dir>`
