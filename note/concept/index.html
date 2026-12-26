@@ -3397,7 +3397,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 12:15:54 UTC">2026年12月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月26日 01:50:00 UTC">2026年12月26日</span>
   </span>
 
     
@@ -3501,7 +3501,12 @@
 <h2 id="e">E<a class="headerlink" href="#e" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>ELF</strong>: Executable and Linkable Format 可执行与可连接格式.
-  类 Unix 系统下标准二进制文件格式.</li>
+  类 Unix 系统下标准二进制文件格式.<ul>
+<li><strong>.text</strong>: 代码段. 程序内存布局中存放可执行机器指令的区域.
+  加载后由加载器映射到进程地址空间, 通常具有只读、可执行权限(如 <code>r-x</code>),
+  CPU 从该区域取指执行. 它与存放数据的 <code>.data</code>、<code>.bss</code> 以及堆、栈等区域相区分.</li>
+</ul>
+</li>
 <li><strong>EOS</strong>: End of Sequence 序列结束符.</li>
 </ul>
 <h2 id="f">F<a class="headerlink" href="#f" title="Permanent link">&para;</a></h2>
@@ -3617,6 +3622,15 @@
 <h2 id="k">K<a class="headerlink" href="#k" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>KPN</strong>: Kahn Process Networks. 分布式计算模型, 其中一组确定性顺序进程通过无限制的先进先出通道进行通信, 所得到的过程网络表现出确定性行为.</li>
+<li><strong>KV 压缩</strong>: KV Cache Compression. 在 LLM 自回归解码中,
+  通过量化(如 INT8/FP8)、低秩分解、令牌淘汰或合并、跨层/跨头共享等手段,
+  减小 Key-Value Cache 的显存占用与访存带宽, 降低长上下文推理开销.
+  典型代表包括 H2O、SnapKV 等令牌选择方法, 以及 MLA、GQA 等结构层面的压缩.<ul>
+<li><strong>加权压缩</strong>: Weighted Compression. 在 KV Cache 压缩中, 依据注意力分数等重要性权重对 KV 状态进行加权保留、合并或丢弃,
+  使高权重 token 保留更多信息、低权重 token 被压缩, 从而在相同压缩率下减少信息损失.
+  典型如 WeightedKV: 丢弃低权重 token 的 Key, 并按历史平均注意力分数将相邻 Value 做凸组合合并.</li>
+</ul>
+</li>
 </ul>
 <h2 id="l">L<a class="headerlink" href="#l" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3778,8 +3792,11 @@
 <li><strong>SGD</strong>: Stochastic Gradient Descent 随机梯度下降. 用随机/小批量样本估计梯度并迭代更新模型参数的优化算法.</li>
 <li><strong>shape</strong>: 描述张量/数组每一维有多少元素.</li>
 <li><strong>SLP</strong>: Superword Level Parallelism 超字级并行.</li>
+<li><strong>SM</strong>: Streaming Multiprocessor 流式多处理器.</li>
 <li><strong>SNR</strong>: Script Number Register 脚本编号寄存器.</li>
 <li><strong>SoC</strong>: System on a Chip 片上系统.</li>
+<li><strong>softmax</strong>: <span class="arithmatex">\(\text{softmax}(s_i)=\frac{\exp(s_i)}{\sum_j \exp(s_j)}\)</span>.
+  在 Transformer 自注意力中有用到.</li>
 <li><strong>SPEC</strong>: 规范驱动开发.</li>
 <li><strong>SPIR-V</strong>: 是一个开放标准的、跨平台的二进制中间语言,
   专门用于表示并行计算和图形学任务, 比如着色器(Shader)和计算内核(Compute Kernel).</li>
@@ -3867,6 +3884,7 @@
 <li>到算子颗粒度: 将模型分解为基本计算单元.</li>
 </ul>
 </li>
+<li><strong>自动调优</strong>: 由程序在参数空间中搜索、测试，找到一组最好的配置，使指标最优.</li>
 <li><strong>自回归解码</strong>: Autoregressive Decode. 逐个时间步生成 token, 每步以已生成内容为条件预测下一个 token 的解码方式.</li>
 <li><strong>最小二乘拟合</strong>: 通过最小化残差平方和来求解模型参数的拟合方法.</li>
 </ul>
@@ -3892,7 +3910,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月23日 12:15:54 UTC">2026年12月23日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月26日 01:50:00 UTC">2026年12月26日</span>
   </span>
 
     
