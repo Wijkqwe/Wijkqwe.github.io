@@ -108,6 +108,7 @@ nav:
       - GNU: note/gnu.md
       - i3wm: note/i3wm.md
       - Kitty: note/kitty.md
+      - Mermaid: note/mermaid.md
       - MkDocs: note/mkdocs.md
       - notebook: note/notebook.md
       - Npm: note/npm.md

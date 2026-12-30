@@ -308,6 +308,7 @@ git clone <url> [folder name]
 - `--bare`: 仅克隆裸仓库，可从裸仓库克隆完整工作目录
 - `--shallow`: without history
 - `--recursive`: 克隆包含子模块（submodule）的仓库时，自动初始化并更新全部子模块，一次性获得完整项目代码。
+- `--depth <N>`: 保留最近 N 次提交.
 
 ### config
 

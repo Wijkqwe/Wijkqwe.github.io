@@ -10,6 +10,7 @@
 - **AI Infra**: 
 - **AME**: RISC-V 附加矩阵扩展.
 - **Antichain**: 反链, 是图论(特别是偏序集理论)中的一个重要概念.
+- **AOT**: Ahead-of-Time. 预先编译.
 - **ASIC**: Application-Specific Integrated Circuit 专用集成电路.
 - **Attention Mechanism**: 注意力机制, 是当今几乎所有主流大模型(如GPT、LLaMA、
   DeepSeek)最核心的底层技术.可以通俗地理解为一种让模型在处理信息时“抓重点、
@@ -40,6 +41,7 @@
   用来描述一项投资、业务或指标在特定时期内的年均增长速度的指标.
 - **caller**: 调用者.
 - **callee**: 被调用者.
+- **CCE**: Cube-based Computing Engine. 华为昇腾异构编程模型.
 - **CFG**: Control Flow Graph 控制流图.
 - **CFI**: LLVM Flang 中 C 与 Fortran 互操作的基石.
 - **CH**: Channel.
@@ -59,6 +61,8 @@
 - **CSP**: 约束满足问题.不关心“最优”, 只关心“能不能找到一组赋值,
   让所有约束都同时满足”.
 - **CSR**: Compressed Sparse Row 压缩稀疏行. 用于高效存储稀疏矩阵.
+- **CUDA**: NVIDIA GPU 编程模型.
+- **CUDA Tile IR**: NVIDIA CUDA 13.1 引入的面向 Tile 数据块编程的虚拟指令集与中间表示.
 
 ## D
 
@@ -145,6 +149,7 @@
 
 - **HBM**: 高带宽内存.
 - **HDL**: Hardware Description Language 硬件描述语言.
+- **header-only**: 整个库/模块只由头文件组成, 不包含需要单独编译/链接的源文件和库.
 - **HLO**: High Level Optimizer 高级优化器.
   是 XLA（加速线性代数）编译器的核心 IR.
 - **HM 算法**: Hindley-Milner 算法, 
@@ -183,6 +188,10 @@
   还精确规定了何时出发、何时到达（时间表）。通过反链分析，
   将冲突的操作分配到不同时钟周期，彻底消除 Bank 冲突。
 
+## J
+
+- **JIT**: Just-in-Time. 运行时即时编译.
+
 ## K
 
 - **KPN**: Kahn Process Networks. 分布式计算模型, 其中一组确定性顺序进程通过无限制的先进先出通道进行通信, 所得到的过程网络表现出确定性行为.
@@ -198,6 +207,7 @@
 
 - **land**: 合并 PR 进入分支.
 - **live in**: region 外的变量在 region 内被用到.
+- **LLVA**: Low-Level Virtual Instruction Set Architecture. 2003 年提出的一种虚拟指令集架构.
 - **LoRA**: Low-Rank Adaptation 低秩适配.属于参数高效微调(Parameter-Efficient
   Fine-Tuning, PEFT)技术的一种.在不改变原模型能力的前提下,
   用极少资源快速让模型学会新技能.核心思想是：“冻结”庞大的原始模型不动, 
@@ -229,6 +239,7 @@
   包含 8 个 64 位寄存器(MM0-MM7), 直接复用了 x87 浮点运算单元(FPU)的 8 个 80
   位数据寄存器的低 64 位.
 - **MoE**: Mixture of Experts 混合专家模型.
+- **monorepo**: 将多个项目代码放在同一个版本控制仓库中.
 - **MPI**: Message Passing Interface 消息传递接口.
 - **Multi-casting**: 在 AI 编译器领域, 指将一份数据(如一个张量、一个权重矩阵、
   一个激活值)同时分发到多个计算单元(如Matrix Unit、Vector Unit、或者不同的Bank),
@@ -271,6 +282,7 @@
     - **板卡**: PCB 经过元器件装配后形成的功能模块.
       功能相对独立、通过插槽或接口连接到主系统(如计算机主板)上, 以扩展或增强系统特定功能.
 - **PCIe**: Peripheral Component Interconnect Express 高速串行计算机扩展总线标准.
+- **PCX**: Parallel Computing eXecution. 太初元碁推出的虚拟指令集.
 - **Phi 操作**(Φ/φ 函数): 用来解决问题: 当一个变量在程序的控制流汇合处(比如
   if-else 之后)拥有多个可能的定义来源时, 如何明确地“选择”正确的那个.
 - **PIM**: Processing-in-Memory 存内处理.
@@ -283,6 +295,8 @@
 - **Predicate Functions**: 谓词函数.
 - **Predicate Loops**: 谓词循环.
 - **PRD**: Product Requirements Document 产品需求文档.
+- **PTO**: Parallel Tensor/Tile Operation. 华为昇腾的虚拟指令集架构.
+- **PTX**: Parallel Thread Execution. NVIDIA GPU 的一种虚拟指令集架构.
 - **PVE**: Proxmox VE. 虚拟化平台.
 
 ## Q
@@ -345,6 +359,8 @@
 - **SDK**: Software Development Kit 软件开发工具包.
 - **SGD**: Stochastic Gradient Descent 随机梯度下降. 用随机/小批量样本估计梯度并迭代更新模型参数的优化算法.
 - **shape**: 描述张量/数组每一维有多少元素.
+- **SIMD**: Single Instruction Multiple Data 单指令多数据.
+- **SIMT**: Single Instruction Multiple Threads 单指令多线程.
 - **SLP**: Superword Level Parallelism 超字级并行.
 - **SM**: Streaming Multiprocessor 流式多处理器.
 - **SNR**: Script Number Register 脚本编号寄存器.
@@ -373,6 +389,7 @@
   指一个系统或产品从采购到报废的全生命周期内, 所有相关成本的总和.
 - **TF32**: TensorFloat32. NVIDIA Tensor Core 内部的中间计算格式.
 - **TII**: TargetInstrInfo in LLVM llvm/include/llvm/CodeGen/TargetInstrInfo.h.
+- **Tile 编程模型**: 以 Tile 数据块为基本单位来组织和描述 GPU 计算的并行编程范式.
 - **TLE**: Triton Language Extensions. FlagTree 中引入的分层语言扩展体系.
 - **TLI**: TargetLowering in LLVM llvm/include/llvm/CodeGen/TargetLowering.h.
 - **TLP**: Thread-Level Parallelism 线程级并行.
@@ -403,6 +420,7 @@
   其值可以被再次修改的特性.
 - **VESA**: Video Electronics Standards Association 视频电子标准协会.
 - **VIS**: Virtual Instruction Set 虚拟指令集. 面向虚拟机、字节码运行时或编译器中间表示定义的抽象指令集.
+- **V-ISA**: Virtual ISA.
   它不直接绑定具体硬件, 由解释器、JIT 或后端翻译为目标物理 ISA 后执行.
 - **VLA**: Vision-Language-Action 视觉-语言-动作. 它是当前具身智能和机器人学习领域的模型架构之一.
 - **VLM**: Vision-Language Model 视觉-语言模型.
@@ -412,7 +430,8 @@
 - **Wafer**: 晶圆. 用于制作芯片的硅片基底.
 - **WAM**: World Action Model 世界行动模型. 机器人学习和具身智能领域的模型架构之一.
 - **Warm up**: 性能分析中，正式开始测量性能数据前, 先执行一段的过程, 目的是消除初始化开销带来的噪声.
-- **WASM**: WebAssembly 是一种可移植、体积小、加载快且安全的二进制指令格式.
+- **WASM**: WebAssembly 是一种可移植、体积小、加载快且安全的二进制指令格式,
+  目标是在 Web 上实现高性能执行. (二进制 `.wasm`, 文本 `.wat`)
 - **wb**: Write Back.
 - **Wrapper**: 一层封装.
 
@@ -426,6 +445,7 @@
 ## 其他
 
 - **端侧**: 通常指"终端设备一侧". 计算和数据处理发生在设备本地, 而不是发送到云端.
+- **广播**: 数值计算中指形状不完全匹配的张量做逐元素计算时, 框架自动按规则扩展形状.
 - **核函数**: 异构编程模型中, 算子在 GPU 上的一种实现方式.
 - **寄存器重命名**: 将指令中的寄存器映射到实际的物理寄存器.
 - **科学计算**: 用数值近似方法算出结果.

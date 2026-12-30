@@ -254,3 +254,12 @@ __syncthreads();
 - 尾块或越界 tile 通过 `src-size` 补零处理; 若地址本身可能越界, 需要额外判断以避免非法访问.
 - `__syncthreads()` 不能被放在分支中, 需保证 block 内所有线程都会执行.
 
+## Tile IR
+
+面向 tile.
+
+- 以 MLIR dialect 形式定义，同时有稳定的二进制 bytecode 格式。文本 MLIR 形式主要用于调试和编译器开发，不是分发格式。
+- CUDA Toolkit 和驱动中提供类似 PTX 的优化编译器，将 Tile IR 降级到具体 GPU 架构。
+- 上层语言通过它生成代码，例如 cuTile Python 和 *CUDA Tile C++*。
+- 可与现有 CUDA C++ / PTX 模型互操作。
+
