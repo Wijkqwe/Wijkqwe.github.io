@@ -32,6 +32,7 @@
   框架或工具.
 - **BMM**: Batch Matrix Multiplication 批量矩阵乘法.
 - **BSP**: Bulk Synchronous Parallel 批量同步并行.
+- **builtin 函数**: 内置于语言本身的编译器提供例程. 无需头文件即可使用.
 
 ## C
 
@@ -170,7 +171,7 @@
 - **infra**: Infrastructure 基础设施.
 - **Intrinsics**: 内联函数/内置函数.
     - 在编译器 (如LLVM, GCC) 的语境下, 指的是编译器提供的一组看起来像函数, 
-    但实际会直接映射为特定硬件指令的特殊API.
+    但实际会直接映射为特定硬件指令的特殊API. 需包含特定头文件.
 - **IPC**:
     - Instructions Per Cycle 每周期指令数.
     - Inter-Process Communication 进程间通信.
